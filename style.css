@@ -1,0 +1,272 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: #0f172a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* 🌌 Moving background */
+.background {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 30%, #ff4ecd33, transparent 40%),
+    radial-gradient(circle at 80% 70%, #4facfe33, transparent 40%);
+  animation: bgMove 20s infinite alternate;
+}
+.bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  background: radial-gradient(circle at top, #1b1f3b, #0a0c1a);
+}
+.liquid {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 30% 30%, #ff4ecd55, transparent 50%),
+    radial-gradient(circle at 70% 60%, #4facfe55, transparent 50%);
+  filter: blur(80px);
+  animation: liquidMove 18s ease-in-out infinite alternate;
+}
+
+@keyframes liquidMove {
+  from { transform: translate(-5%, -5%) rotate(0deg); }
+  to { transform: translate(5%, 5%) rotate(15deg); }
+}
+.geo {
+  position: absolute;
+  inset: 0;
+  stroke: rgba(255,255,255,0.1);
+  stroke-width: 2;
+  fill: none;
+}
+
+.geo path {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: drawLine 10s ease-in-out infinite;
+}
+
+.geo path:nth-child(2) {
+  animation-delay: 2s;
+}
+
+@keyframes drawLine {
+  0% { stroke-dashoffset: 1200; }
+  50% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -1200; }
+}
+
+@keyframes bgMove {
+  from { transform: scale(1); }
+  to { transform: scale(1.2); }
+}
+
+/* MAIN CONTAINER */
+.container {
+  position: relative;
+  width: 850px;
+  height: 480px;
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,.4);
+}
+
+/* PANELS */
+.panel {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+.panel-left { left: 0; }
+.panel-right { right: 0; opacity: 0; }
+
+.container.active .panel-left {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+.container.active .panel-right {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* FORM */
+.form {
+  width: 70%;
+  text-align: center;
+}
+
+.form h2 {
+  margin-bottom: 20px;
+}
+
+.form input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.form button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg,#ff512f,#dd2476);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* OVERLAY */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(135deg,#ff512f,#dd2476);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 1s cubic-bezier(.77,0,.18,1);
+}
+
+.container {
+  position: relative;
+}
+
+.container::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 20px;
+  background: linear-gradient(
+    120deg,
+    #ff512f,
+    #dd2476,
+    #4facfe,
+    #00f2fe
+  );
+  background-size: 300% 300%;
+  animation: borderMove 6s linear infinite;
+  z-index: -1;
+}
+
+@keyframes borderMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.container.active .overlay {
+  transform: translateX(-100%);
+}
+
+.overlay-content {
+  text-align: center;
+  width: 70%;
+}
+
+.overlay h2 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.overlay p {
+  font-size: 14px;
+  margin-bottom: 20px;
+  opacity: .9;
+}
+
+.ghost {
+  background: transparent;
+  border: 2px solid white;
+  padding: 12px 30px;
+  border-radius: 30px;
+  color: white;
+  cursor: pointer;
+}
+
+.background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 30%, #ff4ecd55, transparent 40%),
+    radial-gradient(circle at 70% 70%, #4facfe55, transparent 40%);
+  animation: floatBg 15s ease-in-out infinite alternate;
+}
+
+@keyframes floatBg {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-30px) scale(1.1); }
+}
+.form {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow:
+    10px 10px 30px rgba(0,0,0,0.1),
+    -10px -10px 30px rgba(255,255,255,0.5);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.form:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    20px 20px 50px rgba(0,0,0,0.15),
+    -20px -20px 50px rgba(255,255,255,0.6);
+}
+
+.mascot {
+  width: 80px;
+  height: 40px;
+  margin: 20px auto;
+  display: flex;
+  justify-content: space-between;
+}
+
+.eye {
+  width: 18px;
+  height: 18px;
+  background: white;
+  border-radius: 50%;
+  position: relative;
+}
+
+.eye::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: black;
+  border-radius: 50%;
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  transition: transform 0.1s linear;
+}

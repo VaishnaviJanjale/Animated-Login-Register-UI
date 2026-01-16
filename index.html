@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Animated Auth UI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="background"></div>
+<div class="bg">
+  <canvas id="particles"></canvas>
+  <div class="liquid"></div>
+
+  <svg class="geo" viewBox="0 0 1000 600" preserveAspectRatio="none">
+    <path d="M0,300 Q250,200 500,300 T1000,300" />
+    <path d="M0,350 Q250,450 500,350 T1000,350" />
+  </svg>
+</div>
+
+
+<div class="container" id="container">
+
+  <!-- LOGIN -->
+  <div class="panel panel-left">
+    <form class="form">
+      <h2>Sign In</h2>
+      <input type="email" placeholder="Email">
+      <input type="password" placeholder="Password">
+      <button>Sign In</button>
+    </form>
+  </div>
+
+  <!-- REGISTER -->
+  <div class="panel panel-right">
+    <form class="form">
+      <h2>Create Account</h2>
+      <input type="text" placeholder="Full Name">
+      <input type="email" placeholder="Email">
+      <input type="password" placeholder="Password">
+      <button>Sign Up</button>
+    </form>
+  </div>
+
+  <!-- OVERLAY -->
+  <div class="overlay">
+    <div class="overlay-content">
+        <div class="mascot">
+  <div class="eye left"></div>
+  <div class="eye right"></div>
+</div>
+
+      <h2 id="overlay-title">Hello, Friend 👋</h2>
+      <p id="overlay-text">
+        Enter your details and start your journey with us
+      </p>
+      <button class="ghost" id="toggleBtn">SIGN UP</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
